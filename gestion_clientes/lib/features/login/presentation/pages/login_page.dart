@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:gestion_clientes/features/login/domain/login_pageLogif.dart';
+import 'package:gestion_clientes/features/login/presentation/bloc/gestos_global.dart';
+import 'package:gestion_clientes/main.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -9,7 +12,9 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
+  bool _esActivo = false;
   int number = 0;
+  Activo activo1 = Activo.activador();
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +24,18 @@ class _LoginState extends State<Login> {
   Scaffold loginPage() {
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          CupertinoSwitch(
+            value: _esActivo,
+            inactiveTrackColor: const Color.fromARGB(255, 209, 209, 209),
+            onChanged: (bool value) {
+              setState(() {
+                _esActivo = value;
+                GestosGlobal.cambiarEsActivo(value);
+              });
+            },
+          ),
+        ],
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(20),

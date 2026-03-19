@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_clientes/features/login/domain/login_pageLogif.dart';
+import 'package:gestion_clientes/features/login/presentation/bloc/gestos_global.dart';
+
 import 'package:gestion_clientes/features/login/presentation/pages/login_page.dart';
 
 void main() {
@@ -13,10 +16,19 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int number = 0;
+  _MyAppState();
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Login(), debugShowCheckedModeBanner: false);
+    return ValueListenableBuilder<dynamic>(
+      valueListenable: GestosGlobal.esActivo,
+      builder: (context, value, child) {
+        return MaterialApp(
+          theme: cambiarTema(value),
+          home: Login(),
+          debugShowCheckedModeBanner: false,
+        );
+      },
+    );
   }
 }
